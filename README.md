@@ -7,7 +7,7 @@ Bu dosya, ERC Rover platformunun simülasyon ortamında nasıl başlatılacağı
 Gazebo ortamında Mars Yard veya diğer simülasyon dünyalarını başlatmak için aşağıdaki komutu kullanın:
 
 ```bash
-roslaunch leo_gazebo leo_marsyard2022_world.launch
+roslaunch rover26_description mesh_10.launch
 ```
 *(İhtiyaca göre `leo_marsyard2020_world.launch` veya `leo_marsyard2021_world.launch` da kullanılabilir.)*
 
