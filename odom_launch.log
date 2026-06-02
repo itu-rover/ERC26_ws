@@ -1,0 +1,19 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+[31mRLException: Unable to contact my own server at [http://192.168.1.3:43233/].
+This usually means that the network is not configured properly.
+
+A common cause is that the machine cannot connect to itself.  Please check
+for errors by running:
+
+	ping 192.168.1.3
+
+For more tips, please see
+
+	http://wiki.ros.org/ROS/NetworkSetup
+[0m
+[31mThe traceback for the exception was written to the log file[0m
+... logging to /home/bakyolal/.ros/log/b5fc08e6-575f-11f1-a8cc-a155515af308/roslaunch-bakyolal-16745.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/bakyolal/RoverSimErc26_ws/src/rover23_localization/launch/odom.launch

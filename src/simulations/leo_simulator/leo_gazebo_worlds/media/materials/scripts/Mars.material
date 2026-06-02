@@ -1,0 +1,19 @@
+material Mars/Yard
+{
+	technique
+	{
+		pass
+		{
+            ambient 1.0 1.0 1.0 1.0
+            diffuse 0.418853 0.418853 0.418853 1.0
+            specular 1.0 1.0 1.0 1.0
+            emissive 0.0 0.0 0.0 1.0
+
+			texture_unit
+			{
+				texture marsyard2022_terrain_texture.png
+                scale 1 1
+			}
+		}
+	}
+}

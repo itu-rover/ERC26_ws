@@ -1,0 +1,12 @@
+<launch>
+    <node pkg="joy" type="joy_node" name="joy_node">
+        <param name="dev" type="string" value="/dev/input/js0" />
+        <param name="deadzone" value="0.12" />
+        <param name="autorepeat_rate" value="20" />
+    </node>
+
+    <node pkg="rover26_localization_sim" type="joy2twistSim.py" name="joy_to_twist_converter" output="screen">
+        <param name="linear_scale" value="1.0" />
+        <param name="angular_scale" value="0.5" />
+    </node>
+</launch>

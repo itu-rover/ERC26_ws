@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <world name="default">
+    
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <model name="MDRS">
+      <static>true</static> 
+      <!-- X ekseninde 180 derece (3.14159) dondurerek tersini cevir, Z'de asagi indir -->
+      <pose>0 0 6.0 3.14159 0 0</pose>
+      
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/bakyolal/ERC26_ws/src/simulations/rover26_description/meshes/Mesh.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/bakyolal/ERC26_ws/src/simulations/rover26_description/meshes/Mesh.obj</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    
+    <!-- ===== Navigasyon ve ArUco Noktaları ===== -->
+    <!-- Robot başlangıç: x=-240, her 50 birimde bir nokta -->
+
+    <!-- Nav Point 1 (Yeşil) - x=-190 -->
+    <include>
+      <uri>model://nav_point_green</uri>
+      <pose>-190 0 0.025 0 0 0</pose>
+      <name>nav_point_1</name>
+    </include>
+
+    <!-- ArUco Marker 1 (ID: 1) - x=-140 -->
+    <include>
+      <uri>model://aruco_marker_1</uri>
+      <pose>-140 0 0 0 0 0</pose>
+      <name>aruco_marker_1</name>
+    </include>
+
+    <!-- Nav Point 2 (Mavi) - x=-90 -->
+    <include>
+      <uri>model://nav_point_blue</uri>
+      <pose>-90 0 0.025 0 0 0</pose>
+      <name>nav_point_2</name>
+    </include>
+
+    <!-- ArUco Marker 2 (ID: 2) - x=-40 -->
+    <include>
+      <uri>model://aruco_marker_2</uri>
+      <pose>-40 0 0 0 0 0</pose>
+      <name>aruco_marker_2</name>
+    </include>
+
+    <!-- Nav Point 3 (Kırmızı) - x=10 -->
+    <include>
+      <uri>model://nav_point_red</uri>
+      <pose>10 0 0.025 0 0 0</pose>
+      <name>nav_point_3</name>
+    </include>
+
+  </world>
+</sdf>
