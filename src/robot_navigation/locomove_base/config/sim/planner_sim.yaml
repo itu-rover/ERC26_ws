@@ -1,0 +1,124 @@
+# ============================================================
+# PLANNER — SİMÜLASYON (Gazebo)
+# Gerçek rover versiyonu: planner.yaml
+# Simülasyonda daha konservatif hız limitleri kullanıyoruz.
+# ============================================================
+
+controller_frequency: 10
+global_plan_topic: global_plan
+global_plan_type: Path3D
+global_plan_epsilon: -1.0
+twist_topic: /nav_vel
+twist_type: Twist3D
+recovery_behavior_enabled: false
+
+NavfnROS:
+  allow_unknown: true
+  default_tolerance: 1.0
+
+DluxGlobalPlanner:
+  neutral_cost: 50
+  scale: 3.0
+  unknown_interpretation: free
+  path_caching: false
+  improvement_threshold: -1.0
+  publish_potential: true
+  print_statistics: true
+  potential_calculator: dlux_plugins::AStar
+  traceback: dlux_plugins::GradientPath
+  manhattan_heuristic: false
+  use_kernel: true
+  minimum_requeue_change: 1.0
+  step_size: 0.5
+  lethal_cost: 150.0
+  iteration_factor: 4.0
+  grid_step_near_high: false
+
+LocalPlannerAdapter:
+  planner_name: dwb_local_planner::DWBLocalPlanner
+
+DWBLocalPlanner:
+  update_costmap_before_planning: true
+  prune_plan: true
+  prune_distance: 1.0
+  short_circuit_trajectory_evaluation: true
+  debug_trajectory_details: false
+
+  trajectory_generator_name: dwb_plugins::StandardTrajectoryGenerator
+
+  # SİMÜLASYON hız limitleri (gerçek roverden daha konservatif)
+  min_vel_x: 0.0
+  max_vel_x: 1.5        # gerçek: 3.0 — simde daha yavaş
+  min_vel_y: 0.0
+  max_vel_y: 0.0
+  max_vel_theta: 1.0     # gerçek: 2.0
+  min_vel_theta: -0.25
+  min_in_place_vel_theta: 0.2
+
+  acc_lim_x: 2.0         # gerçek: 2.5
+  acc_lim_y: 0.0
+  acc_lim_theta: 2.5     # gerçek: 3.2
+  decel_lim_x: -4.0      # gerçek: -6.0
+  decel_lim_y: 0.0
+  decel_lim_theta: -3.0
+
+  min_speed_xy: 0.0
+  max_speed_xy: 0.8      # gerçek: 1.0
+  min_speed_theta: 0.0
+  max_speed_theta: 0.6   # gerçek: 0.8
+
+  goal_checker_name: dwb_plugins::SimpleGoalChecker
+  xy_goal_tolerance: 0.5   # simde daha hassas (gerçek: 0.8)
+  yaw_goal_tolerance: 3.14
+  latch_xy_goal_tolerance: true
+
+  sim_time: 2.0
+  linear_granularity: 0.05
+  sim_granularity: 0.025
+  vx_samples: 20
+  vy_samples: 0
+  vtheta_samples: 20
+
+  critics:
+  - PreferForward
+  - Oscillation
+  - PathDist
+  - PathAlign
+  - GoalDist
+  - GoalAlign
+  - BaseObstacle
+
+  PreferForward:
+    backward_cost: 1.0
+    forward_cost: 0.0
+    scale: 1
+
+  RotateToGoal:
+    xy_goal_tolerance: 0.5
+    trans_stopped_velocity: 0.1
+    slowing_factor: 5.0
+    lookahead_time: -1.0
+    scale: 0
+
+  Oscillation:
+    x_only_threshold: -0.05
+    oscillation_reset_dist: 0.1
+    oscillation_reset_angle: 0.1
+    oscillation_reset_time: 2
+    scale: 20.0
+
+  PathDist:
+    scale: 48.0
+  GoalDist:
+    scale: 25.0
+  PathAlign:
+    scale: 64.0
+    forward_point_distance: 0.325
+  GoalAlign:
+    scale: 32.0
+
+  RotateBeforeStart:
+    scale: 0.0
+
+  BaseObstacle:
+    scale: 50.0

@@ -1,0 +1,38 @@
+<launch>
+  <!-- ============================================================
+       LOCOMOVE — SİMÜLASYON (Gazebo)
+       Gerçek rover versiyonu: locomove.launch
+       Kullanım: roslaunch locomove_base locomove_sim.launch
+       ============================================================ -->
+
+  <arg name="base_global_planner" default="navfn/NavfnROS"/>
+  <arg name="base_local_planner" default="nav_core_adapter::LocalPlannerAdapter"/>
+
+  <!-- Simülasyonda pointcloud_to_laserscan gerekmez (Gazebo zaten /scan yayınlar) -->
+  <!-- Eğer Gazebo modelinde LaserScan yoksa ve sadece PointCloud2 varsa, aşağıyı aç: -->
+  <!-- <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node" name="pointcloud_to_laserscan" output="screen">
+    <remap from="cloud_in" to="/velodyne_points"/>
+    <remap from="scan" to="/scan"/>
+    <rosparam file="$(find locomove_base)/config/pointcloud_to_lazerscan_params.yaml" command="load"/>
+  </node> -->
+
+  <node name="locomove_base" pkg="locomove_base" type="move_base" output="screen">
+    <param name="base_global_planner" value="$(arg base_global_planner)"/>
+    <param name="base_local_planner" value="$(arg base_local_planner)"/>
+
+    <!-- SİMÜLASYON config dosyaları -->
+    <rosparam file="$(find locomove_base)/config/sim/planner_sim.yaml" command="load"/>
+    <rosparam file="$(find locomove_base)/config/sim/costmap_common_sim.yaml" command="load" ns="global_costmap" />
+    <rosparam file="$(find locomove_base)/config/sim/costmap_common_sim.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find locomove_base)/config/sim/costmap_local_sim.yaml" command="load" ns="local_costmap" />
+    <rosparam file="$(find locomove_base)/config/sim/costmap_global_sim.yaml" command="load" ns="global_costmap" />
+
+    <!-- Frame override -->
+    <param name="global_costmap/global_frame" value="odom" />
+    <param name="local_costmap/global_frame" value="odom" />
+
+    <!-- Hız komutlarını twist_mux'a yönlendir -->
+    <remap from="/cmd_vel" to="/nav_vel" />
+  </node>
+
+</launch>

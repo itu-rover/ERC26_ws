@@ -1,0 +1,18 @@
+# ============================================================
+# GLOBAL COSTMAP — SİMÜLASYON (Gazebo)
+# Gerçek rover versiyonu: costmap_global.yaml
+# ============================================================
+
+global_frame: odom
+rolling_window: true
+track_unknown_space: false
+width: 200
+height: 200
+resolution: 0.1
+
+update_frequency: 1.0
+publish_frequency: 0.5
+
+plugins:
+  - {name: obstacles_laser,           type: "costmap_2d::ObstacleLayer"}
+  - {name: inflation,                 type: "costmap_2d::InflationLayer"}

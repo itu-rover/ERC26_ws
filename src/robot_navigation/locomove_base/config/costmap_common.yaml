@@ -1,0 +1,60 @@
+footprint_padding: 0.05
+footprint: [[-0.4, -0.4], [-0.4, 0.4], [0.4, 0.4], [0.4, -0.4]] # Kapıdan geçebilmesi için 80x80cm şasi boyutu
+
+robot_base_frame: base_link #base_footprint
+update_frequency: 5.0 #10.0 #1.0  
+publish_frequency: 5.0 #10.0 #1 #4.0 #3.0
+transform_tolerance: 1.0 #1.5
+
+resolution: 0.1 #0.05
+
+obstacle_range: 4 #5.5
+raytrace_range: 5 #6.0
+
+# obstacles_laser:
+#     footprint_clearing_enabled: true
+
+#     observation_sources: laser
+#     laser: {data_type: LaserScan, clearing: true, marking: true, topic: /scan, inf_is_valid: true}
+#     subscribe_to_updates: true
+
+
+obstacles_laser:
+ observation_sources: scan
+ footprint_clearing_enabled: true
+ scan: {
+   data_type: LaserScan,
+   clearing: true,
+   marking: true,
+   topic: /scan,
+   inf_is_valid: true
+ }
+
+# PointCloud2 alternatifi (3D sensör direkt):
+# obstacles_laser:
+#  observation_sources: point_cloud_sensor
+#  point_cloud_sensor: {
+#    data_type: PointCloud2,
+#    clearing: true,
+#    min_obstacle_height: 0.05,
+#    max_obstacle_height: 5.0,
+#    marking: true,
+#    topic: /ouster/points,
+#    expected_update_rate: 0.0,
+#    observation_persistence: 0.0
+#  }
+
+# obstacles_laser:
+#   observation_sources: scan
+#   scan: {
+#     data_type: LaserScan,
+#     clearing: true,
+#     marking: true,
+#     topic: /scan,
+#     min_obstacle_height: 0.0,
+#     inf_is_valid: true
+#   }
+
+inflation:
+  inflation_radius: 1.2   # 2.0 → 1.2: Mavi bulutlar çok büyüyüp yolları tıkamasın
+  cost_scaling_factor: 8.0 # 3.0 → 8.0: Mavi bulutlar biraz daralsın

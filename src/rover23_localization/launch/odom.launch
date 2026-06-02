@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- ============================================================
+       GERÇEK ROVER LAUNCH — Localization Pipeline
+       Sıra: 1) Sensör driverları  2) SLAM  3) Odometry  4) TF
+       ============================================================ -->
+
+  <!-- ==================== 1. SENSÖR DRIVERLARI ==================== -->
+
+  <!-- Ouster LiDAR Driver -->
+  <include file="$(find rover26_localization)/launch/lidar.launch">
+    <arg name="sensor_hostname" value="os-122423001145.local"/>
+  </include>
+
+  <!-- SBG IMU Driver -->
+  <node name="sbg_device" pkg="sbg_driver" type="sbg_device" output="screen">
+    <rosparam command="load" file="$(find rover26_localization)/config/imu.yaml" />
+  </node>
+
+  <!-- ==================== 2. SLAM (LIORF) ==================== -->
+
+  <include file="$(find rover23_localization)/launch/run_lio_sam_default.launch" />
+
+  <!-- ==================== 3. WHEEL ODOMETRY (fallback) ==================== -->
+
+  <node name="erc_odom" pkg="rover23_localization" type="erc_odom.py" output="screen">
+    <param name="use_sim" value="false"/>
+    <param name="publish_tf" value="false"/>
+  </node>
+
+  <!-- Visual Odometry: /camera_front/image_raw → /vo/odom -->
+  <!-- <node name="visual_odom" pkg="rover23_localization" type="visual_odom.py" output="screen">
+    <param name="min_features" value="200"/>
+    <param name="scale_factor" value="1.0"/>
+  </node> -->
+
+  <!-- EKF Sensor Fusion -->
+  <!-- <node pkg="robot_localization" type="ekf_localization_node" name="ekf_se_odom" clear_params="true"/> -->
+  <!-- <node pkg="robot_localization" type="ekf_localization_node" name="ekf_se_map" clear_params="true">
+    <remap from="odometry/filtered" to="odometry/filtered_map"/>
+  </node> -->
+
+  <!-- ==================== 4. TF FALLBACK ==================== -->
+
+  <!-- map→odom: LIO-SAM düzgün çalışınca bu satırı yorum satırı yap -->
+  <!-- <node name="odom_to_map" pkg="tf" type="static_transform_publisher" args="0 0 0 0 0 0 map odom 200" /> -->
+
+</launch>
